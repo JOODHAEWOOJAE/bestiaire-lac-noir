@@ -1,3 +1,7 @@
+<script setup>
+import { RouterView } from 'vue-router'
+</script>
+
 <template>
   <header class="border-b-4 border-double border-papier/50 bg-abysse/70">
     <div class="mx-auto max-w-6xl px-4 py-5">
@@ -10,4 +14,6 @@
       </h1>
     </div>
   </header>
+
+  <RouterView />
 </template>
