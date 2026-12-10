@@ -38,7 +38,7 @@ function confirmBanish(id, name) {
             </span>
         </header>
 
-        <p class="my-3 border-y border-encre/30 py-2 text-base italic">
+        <p v-if="creature.legend" class="my-3 border-y border-encre/30 py-2 text-base italic">
             « {{ creature.legend }} »
         </p>
 
