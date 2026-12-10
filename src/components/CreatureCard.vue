@@ -1,10 +1,14 @@
 <script setup>
+import { useCreatureStore } from '@/stores/creatures'
+
 defineProps({
     creature: {
         type: Object,
         required: true,
     },
 })
+
+const { toggleFavorite } = useCreatureStore()
 </script>
 
 <template>
@@ -65,7 +69,7 @@ defineProps({
             <button type="button" class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest"
                 :class="creature.isFavorite
                     ? 'bg-sang text-papier'
-                    : 'text-sang hover:bg-sang hover:text-papier'">
+                    : 'text-sang hover:bg-sang hover:text-papier'" @click="toggleFavorite(creature.id)">
                 {{ creature.isFavorite
                     ? '♥ En favori'
                     : '♡ Ajouter aux favoris' }}
