@@ -64,6 +64,38 @@ const DEFAULT_CREATURES = [
     },
 ]
 
+const TYPES = ['Lac', 'Marais', 'Spectre', 'Bête', 'Savant']
+
+function isNumberInRange(value, min, max) {
+    return Number.isFinite(value) && value >= min && value <= max
+}
+
+function isValidState(data) {
+    return (
+        data &&
+        Array.isArray(data.creatures) &&
+        Number.isSafeInteger(data.nextId) &&
+        data.nextId >= 7 &&
+        data.creatures.every((c) =>
+            c &&
+            Number.isSafeInteger(c.id) &&
+            c.id > 0 &&
+            c.id < data.nextId &&
+            typeof c.name === 'string' &&
+            c.name.length >= 2 &&
+            c.name.length <= 30 &&
+            TYPES.includes(c.type) &&
+            isNumberInRange(c.hp, 1, 200) &&
+            isNumberInRange(c.attack, 0, 50) &&
+            isNumberInRange(c.defense, 0, 50) &&
+            typeof c.legend === 'string' &&
+            c.legend.length <= 80 &&
+            typeof c.isFavorite === 'boolean'
+        ) &&
+        new Set(data.creatures.map((c) => c.id)).size === data.creatures.length
+    )
+}
+
 export const useCreatureStore = defineStore('creatures', () => {
     // ---- State ----
     const creatures = ref(structuredClone(DEFAULT_CREATURES))
@@ -134,4 +166,18 @@ export const useCreatureStore = defineStore('creatures', () => {
         banishCreature,
         addCreature,
     }
+}, {
+    persist: {
+        key: 'bestiaire-v1',
+        pick: ['creatures', 'nextId'],
+
+        afterHydrate: ({ store }) => {
+            const saved = localStorage.getItem('bestiaire-v1')
+
+            if (saved && !isValidState(JSON.parse(saved))) {
+                store.creatures = structuredClone(DEFAULT_CREATURES)
+                store.nextId = 7
+            }
+        },
+    },
 })
