@@ -8,6 +8,11 @@ const router = createRouter({
       name: 'bestiaire',
       component: () => import('../views/BestiaireView.vue'),
     },
+    {
+      path: '/invoquer',
+      name: 'invocation',
+      component: () => import('../views/InvocationView.vue'),
+    },
   ],
 })
 
