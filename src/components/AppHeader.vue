@@ -1,7 +1,12 @@
 <script setup>
 import { RouterLink, useRoute } from 'vue-router'
+import { storeToRefs } from 'pinia'
+import { useCreatureStore } from '@/stores/creatures'
 
 const route = useRoute()
+
+const store = useCreatureStore()
+const { favoritesCount } = storeToRefs(store)
 </script>
 
 <template>
@@ -17,16 +22,31 @@ const route = useRoute()
                 </span>
             </RouterLink>
 
-            <nav class="flex gap-3 font-display text-xl tracking-widest">
-                <RouterLink :to="{ name: 'bestiaire' }" class="border-2 px-4 py-1" :class="route.name === 'bestiaire'
-                    ? 'border-ocre bg-ocre text-encre'
-                    : 'border-papier/70 hover:border-ocre hover:text-ocre'">
+            <nav class="flex flex-wrap gap-3 font-display text-xl tracking-widest">
+                <RouterLink
+                    :to="{ name: 'bestiaire' }"
+                    class="flex items-center gap-2 border-2 px-4 py-1"
+                    :class="route.name === 'bestiaire'
+                        ? 'border-ocre bg-ocre text-encre'
+                        : 'border-papier/70 hover:border-ocre hover:text-ocre'"
+                >
                     Bestiaire
+
+                    <span
+                        class="rounded-full bg-sang px-2 py-0.5 text-sm tracking-normal text-papier"
+                        :aria-label="favoritesCount + ' favoris'"
+                    >
+                        ♥ {{ favoritesCount }}
+                    </span>
                 </RouterLink>
 
-                <RouterLink :to="{ name: 'invocation' }" class="border-2 px-4 py-1" :class="route.name === 'invocation'
-                    ? 'border-ocre bg-ocre text-encre'
-                    : 'border-papier/70 hover:border-ocre hover:text-ocre'">
+                <RouterLink
+                    :to="{ name: 'invocation' }"
+                    class="border-2 px-4 py-1"
+                    :class="route.name === 'invocation'
+                        ? 'border-ocre bg-ocre text-encre'
+                        : 'border-papier/70 hover:border-ocre hover:text-ocre'"
+                >
                     Invoquer
                 </RouterLink>
             </nav>
