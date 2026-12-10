@@ -100,8 +100,17 @@ export const useCreatureStore = defineStore('creatures', () => {
     // ---- State ----
     const creatures = ref(structuredClone(DEFAULT_CREATURES))
     const nextId = ref(7)
+    const typeFilter = ref('Tous')
 
     // ---- Getters ----
+    const visibleCreatures = computed(() => {
+        if (typeFilter.value === 'Tous') {
+            return creatures.value
+        }
+
+        return creatures.value.filter((c) => c.type === typeFilter.value)
+    })
+
     const favorites = computed(() =>
         creatures.value.filter((c) => c.isFavorite)
     )
@@ -154,9 +163,15 @@ export const useCreatureStore = defineStore('creatures', () => {
         nextId.value++
     }
 
+    function setTypeFilter(type) {
+        typeFilter.value = type
+    }
+
     return {
         creatures,
         nextId,
+        typeFilter,
+        visibleCreatures,
         favorites,
         favoritesCount,
         totalHp,
@@ -165,6 +180,7 @@ export const useCreatureStore = defineStore('creatures', () => {
         toggleFavorite,
         banishCreature,
         addCreature,
+        setTypeFilter,
     }
 }, {
     persist: {

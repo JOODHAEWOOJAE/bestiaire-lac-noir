@@ -1,11 +1,12 @@
 <script setup>
 import CreatureCard from './CreatureCard.vue'
+import CreaturesToolbar from './CreaturesToolbar.vue'
 import { storeToRefs } from 'pinia'
 import { useCreatureStore } from '@/stores/creatures'
 
 const store = useCreatureStore()
 
-const { creatures } = storeToRefs(store)
+const { visibleCreatures } = storeToRefs(store)
 </script>
 
 <template>
@@ -16,16 +17,18 @@ const { creatures } = storeToRefs(store)
       </h1>
 
       <p class="font-display text-xl tracking-widest text-algue">
-        {{ creatures.length }} créatures à l'affiche
+        {{ visibleCreatures.length }} créatures à l'affiche
       </p>
     </div>
 
-    <div class="grid gap-8 sm:grid-cols-2">
-      <CreatureCard
-        v-for="creature in creatures"
-        :key="creature.id"
-        :creature="creature"
-      />
+    <CreaturesToolbar />
+
+    <div v-if="visibleCreatures.length > 0" class="grid gap-8 sm:grid-cols-2">
+      <CreatureCard v-for="creature in visibleCreatures" :key="creature.id" :creature="creature" />
     </div>
+
+    <p v-else class="border-y-2 border-papier/20 py-8 text-center text-papier/70">
+      Aucune créature à l'affiche.
+    </p>
   </div>
 </template>
