@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 const DEFAULT_CREATURES = [
     {
@@ -68,6 +68,29 @@ export const useCreatureStore = defineStore('creatures', () => {
     // ---- State ----
     const creatures = ref(structuredClone(DEFAULT_CREATURES))
 
+    // ---- Getters ----
+    const favorites = computed(() =>
+        creatures.value.filter((c) => c.isFavorite)
+    )
+
+    const favoritesCount = computed(() =>
+        favorites.value.length
+    )
+
+    const totalHp = computed(() =>
+        favorites.value.reduce((sum, c) => sum + c.hp, 0)
+    )
+
+    const totalAttack = computed(() =>
+        favorites.value.reduce((sum, c) => sum + c.attack, 0)
+    )
+
+    const averageAttack = computed(() =>
+        favoritesCount.value > 0
+            ? totalAttack.value / favoritesCount.value
+            : 0
+    )
+
     // ---- Actions ----
     const findById = (id) => creatures.value.find((c) => c.id === id)
 
@@ -83,5 +106,14 @@ export const useCreatureStore = defineStore('creatures', () => {
         creatures.value = creatures.value.filter((c) => c.id !== id)
     }
 
-    return { creatures, toggleFavorite, banishCreature }
+    return {
+        creatures,
+        favorites,
+        favoritesCount,
+        totalHp,
+        totalAttack,
+        averageAttack,
+        toggleFavorite,
+        banishCreature,
+    }
 })
