@@ -9,6 +9,12 @@ defineProps({
 })
 
 const { toggleFavorite, banishCreature } = useCreatureStore()
+
+function confirmBanish(id, name) {
+    if (window.confirm(`Voulez-vous vraiment bannir « ${name} » du bestiaire ?`)) {
+        banishCreature(id)
+    }
+}
 </script>
 
 <template>
@@ -77,7 +83,7 @@ const { toggleFavorite, banishCreature } = useCreatureStore()
 
             <button type="button" :aria-label="'Bannir ' + creature.name"
                 class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
-                @click="banishCreature(creature.id)">
+                @click="confirmBanish(creature.id, creature.name)">
                 ✕ Bannir
             </button>
         </div>

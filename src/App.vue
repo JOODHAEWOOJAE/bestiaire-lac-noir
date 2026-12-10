@@ -4,21 +4,21 @@ import AppHeader from './components/AppHeader.vue'
 </script>
 
 <template>
-    <AppHeader />
+  <AppHeader />
 
-    <RouterView v-slot="{ Component }">
-        <Transition name="page" mode="out-in">
-            <component :is="Component" />
-        </Transition>
-    </RouterView>
+  <RouterView v-slot="{ Component }">
+    <Transition name="page" mode="out-in">
+      <component :is="Component" />
+    </Transition>
+  </RouterView>
 
-    <footer class="mt-20 border-t-4 border-double border-papier/50 bg-abysse/70 py-8 text-center">
-        <p class="font-title text-3xl text-ocre">
-            — Fin ? —
-        </p>
+  <footer class="mt-20 border-t-4 border-double border-papier/50 bg-abysse/70 py-8 text-center">
+    <p class="font-title text-3xl text-ocre">
+      — Fin ? —
+    </p>
 
-        <p class="mt-2 font-display text-lg tracking-widest text-papier/60">
-            EAFC Charlemagne · Défi Framework côté client
-        </p>
-    </footer>
+    <p class="mt-2 font-display text-lg tracking-widest text-papier/60">
+      EAFC Charlemagne · Défi Framework côté client
+    </p>
+  </footer>
 </template>
