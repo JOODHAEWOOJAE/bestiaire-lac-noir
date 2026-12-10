@@ -101,14 +101,32 @@ export const useCreatureStore = defineStore('creatures', () => {
     const creatures = ref(structuredClone(DEFAULT_CREATURES))
     const nextId = ref(7)
     const typeFilter = ref('Tous')
+    const sortOrder = ref('default')
 
     // ---- Getters ----
     const visibleCreatures = computed(() => {
-        if (typeFilter.value === 'Tous') {
-            return creatures.value
+        let result = [...creatures.value]
+
+        if (typeFilter.value !== 'Tous') {
+            result = result.filter((c) => c.type === typeFilter.value)
         }
 
-        return creatures.value.filter((c) => c.type === typeFilter.value)
+        switch (sortOrder.value) {
+            case 'hp-asc':
+                return result.sort((a, b) => a.hp - b.hp)
+
+            case 'hp-desc':
+                return result.sort((a, b) => b.hp - a.hp)
+
+            case 'attack-asc':
+                return result.sort((a, b) => a.attack - b.attack)
+
+            case 'attack-desc':
+                return result.sort((a, b) => b.attack - a.attack)
+
+            default:
+                return result
+        }
     })
 
     const favorites = computed(() =>
@@ -166,11 +184,15 @@ export const useCreatureStore = defineStore('creatures', () => {
     function setTypeFilter(type) {
         typeFilter.value = type
     }
+    function setSortOrder(order) {
+        sortOrder.value = order
+    }
 
     return {
         creatures,
         nextId,
         typeFilter,
+        sortOrder,
         visibleCreatures,
         favorites,
         favoritesCount,
@@ -181,6 +203,7 @@ export const useCreatureStore = defineStore('creatures', () => {
         banishCreature,
         addCreature,
         setTypeFilter,
+        setSortOrder,
     }
 }, {
     persist: {
