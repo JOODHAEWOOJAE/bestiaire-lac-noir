@@ -79,5 +79,9 @@ export const useCreatureStore = defineStore('creatures', () => {
         }
     }
 
-    return { creatures, toggleFavorite }
+    function banishCreature(id) {
+        creatures.value = creatures.value.filter((c) => c.id !== id)
+    }
+
+    return { creatures, toggleFavorite, banishCreature }
 })

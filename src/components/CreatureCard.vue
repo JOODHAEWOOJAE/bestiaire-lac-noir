@@ -8,7 +8,7 @@ defineProps({
     },
 })
 
-const { toggleFavorite } = useCreatureStore()
+const { toggleFavorite, banishCreature } = useCreatureStore()
 </script>
 
 <template>
@@ -76,7 +76,8 @@ const { toggleFavorite } = useCreatureStore()
             </button>
 
             <button type="button" :aria-label="'Bannir ' + creature.name"
-                class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang">
+                class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
+                @click="banishCreature(creature.id)">
                 ✕ Bannir
             </button>
         </div>
