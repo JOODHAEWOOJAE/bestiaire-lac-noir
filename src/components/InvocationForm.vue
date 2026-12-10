@@ -1,6 +1,10 @@
 <script setup>
 import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
+import { useCreatureStore } from '@/stores/creatures'
+
+const router = useRouter()
+const { addCreature } = useCreatureStore()
 
 const types = ['Lac', 'Marais', 'Spectre', 'Bête', 'Savant']
 
@@ -52,7 +56,9 @@ function handleSubmit() {
         return
     }
 
-    console.log(form.value)
+    addCreature(form.value)
+
+    router.push({ name: 'bestiaire' })
 }
 </script>
 

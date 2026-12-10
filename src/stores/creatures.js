@@ -67,6 +67,7 @@ const DEFAULT_CREATURES = [
 export const useCreatureStore = defineStore('creatures', () => {
     // ---- State ----
     const creatures = ref(structuredClone(DEFAULT_CREATURES))
+    const nextId = ref(7)
 
     // ---- Getters ----
     const favorites = computed(() =>
@@ -106,8 +107,24 @@ export const useCreatureStore = defineStore('creatures', () => {
         creatures.value = creatures.value.filter((c) => c.id !== id)
     }
 
+    function addCreature(data) {
+        creatures.value.push({
+            id: nextId.value,
+            name: data.name,
+            type: data.type,
+            hp: data.hp,
+            attack: data.attack,
+            defense: data.defense,
+            legend: data.legend,
+            isFavorite: false,
+        })
+
+        nextId.value++
+    }
+
     return {
         creatures,
+        nextId,
         favorites,
         favoritesCount,
         totalHp,
@@ -115,5 +132,6 @@ export const useCreatureStore = defineStore('creatures', () => {
         averageAttack,
         toggleFavorite,
         banishCreature,
+        addCreature,
     }
 })
